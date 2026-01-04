@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PUPians Merch</title>
+    <link rel="shortcut icon" href="tablogo.jpg" type="image/jpg">
+    <link rel="stylesheet" href="pupsinta.css">
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape/dist/cytoscape.min.js"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        #discount-graph {
+            width: 100%;
+            height: 300px;
+            margin: 20px 0;
+            border: 2px solid #800000;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">PUPians Merch</a>
+    <input type="text" id="search-input" placeholder="Search products..." onkeyup="filterProducts()">
+    <div class="header-right">
+        <div class="nav-buttons">
+            <a href="#" onclick="showHome()">Home</a>
+            <a href="#" onclick="showProducts()">Products</a>
+            <a href="#about-us">About Us</a>
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+    </div>
+</header>
+
+<main>
+    <!-- Home Section -->
+    <div id="home-section" class="page-section">
+        <img src="imagesjul/PUPLogojul.png" alt="PUP Logo" id="home-logo">
+    </div>
+
+    <!-- Products Section -->
+    <div id="products-section" class="page-section" style="display:none">
+        <h2>Our Products</h2>
+        <div class="product-grid" id="product-list"></div>
+    </div>
+
+    <!-- Discount Graph -->
+    <div class="page-section graph-section">
+        <h2>Discount Conflict Graph</h2>
+        <div id="discount-graph"></div>
+    </div>
+
+    <!-- About Us Section -->
+    <div id="about-us" class="page-section">
+        <h2>About Us</h2>
+        <p>
+        Our website offers PUP merchandise such as ID laces and shirts for students, alumni, and supporters.
+        We provide affordable and quality products that represent the pride and spirit of being an Iskolar ng Bayan.
+        </p>
+    </div>
+</main>
+
+<!-- Floating Cart -->
+<div id="floating-cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"><li class="empty-cart">Cart is empty</li></ul>
+    <div id="voucher-section">
+    <h4>Available Vouchers</h4>
+    <div id="voucher-list"></div>
+
+    <button onclick="applySelectedVouchers()">Apply Selected Vouchers</button>
+    <button onclick="applyBestVoucher()">Get Best Voucher</button>
+    <button class="btn-checkout" onclick="placeOrder()">Place Order</button>
+
+    <p id="order-status" style="font-weight:bold;margin-top:10px;"></p>
+
+
+    <p id="voucher-message" style="font-weight:bold;margin-top:10px;"></p>
+</div>
+
+    <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+    <div id="result-box" style="display:none">
+        <h4>Calculation Results</h4>
+        <p><strong>Original Price:</strong> <span id="orig-price">₱0.00</span></p>
+        <p><strong>Best Discount Applied:</strong> <span id="best-discount">-</span></p>
+        <p><strong>Final Price:</strong> <span id="final-price">₱0.00</span></p>
+    </div>
+</div>
+
+<!-- Image Modal with Zoom -->
+<div id="image-modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-zoom-container">
+        <img id="modal-img" src="" alt=""> 
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 PUP Sinta Shop. All Rights Reserved.</p>
+</footer>
+
+<script src="pupsinta.js"></script>
+
+</body>
+</html>
